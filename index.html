@@ -2210,6 +2210,7 @@
       <p><strong>AssemblyAI.</strong> Audio recordings of your practice answers are sent to AssemblyAI for transcription and filler word detection. Audio is processed in real time and is not retained by AssemblyAI after transcription. Their privacy practices are at <a href="https://www.assemblyai.com/legal/privacy-policy" target="_blank" rel="noopener">assemblyai.com/legal/privacy-policy</a>.</p>
       <p><strong>Stripe.</strong> All subscription payments are processed by Stripe, Inc. Stage Ready does not store, see, or have access to your full credit card or payment details. Stripe's privacy policy is at <a href="https://stripe.com/privacy" target="_blank" rel="noopener">stripe.com/privacy</a>.</p>
       <p><strong>Supabase.</strong> Stage Ready uses Supabase to store account information, uploaded files, and session data securely. Supabase is SOC 2 compliant. Their privacy policy is at <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a>.</p>
+      <p><strong>Visitor analytics.</strong> To understand how many people visit this site and the Stage Ready web app, we use Cloudflare Web Analytics on this site and Vercel Web Analytics in the app. Both count visits without cookies and without identifying you: they record things like the page visited, the referring site, and general device, browser and country information, and they don't follow you across other websites. Cloudflare's privacy policy is at <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>, and Vercel's is at <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">vercel.com/legal/privacy-policy</a>.</p>
       <p>We do not use advertising networks, and no third-party advertisers have access to your data through Stage Ready.</p>
     </div>
     <div class="policy-section" id="pp-storage">
@@ -2479,5 +2480,18 @@
   render(window.location.hash.replace('#', ''));
 </script>
  
+<!-- Visitor counts: Cloudflare Web Analytics (free, no cookies). The token comes from
+     Cloudflare > Web Analytics > Manage site; it is public, not a password. -->
+<script>
+(function () {
+  var CF_ANALYTICS_TOKEN = 'PASTE_CLOUDFLARE_TOKEN_HERE';
+  if (!CF_ANALYTICS_TOKEN || CF_ANALYTICS_TOKEN.indexOf('PASTE_') === 0) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
